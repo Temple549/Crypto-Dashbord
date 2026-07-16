@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageTransition } from "../components/common/PageTransition";
 import { Footer } from "../components/layout/Footer";
 import { Header } from "../components/layout/Header";
+import { ThemeProvider } from "../components/theme/ThemeProvider";
 
 import "../styles/globals.css";
 import { JSX } from "react/jsx-runtime";
@@ -18,13 +19,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>): JSX.Element {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark">
       <body>
-        <Header />
-        <PageTransition>
-          <main>{children}</main>
-        </PageTransition>
-        <Footer />
+        <ThemeProvider>
+          <Header />
+          <PageTransition>
+            <main>{children}</main>
+          </PageTransition>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

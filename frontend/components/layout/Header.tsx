@@ -6,6 +6,8 @@ import { FiMenu, FiX } from "react-icons/fi";
 import { NAVIGATION_ITEMS } from "../../constants/app.constants";
 import { Logo } from "../common/Logo";
 import { JSX } from "react/jsx-runtime";
+import { ThemeToggle } from "../theme/ThemeToggle";
+
 
 export function Header(): JSX.Element {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,15 +17,20 @@ export function Header(): JSX.Element {
       <div className="container site-header__inner">
         <Logo />
 
-        <button
-          className="icon-button site-header__menu-button"
-          type="button"
-          aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen((current) => !current)}
-        >
-          {isMenuOpen ? <FiX /> : <FiMenu />}
-        </button>
+        <div className="site-header__actions">
+  <ThemeToggle />
+
+  <button
+    className="icon-button site-header__menu-button"
+    type="button"
+    aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+    aria-expanded={isMenuOpen}
+    onClick={() => setIsMenuOpen((current) => !current)}
+  >
+    {isMenuOpen ? <FiX /> : <FiMenu />}
+  </button>
+</div>
+
 
         <nav
           className={`site-navigation ${

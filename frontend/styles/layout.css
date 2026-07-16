@@ -89,3 +89,13 @@
   background: var(--color-success);
   box-shadow: 0 0 0 5px rgba(22, 199, 132, 0.1);
 }
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header {
+  background: var(--color-header);
+}

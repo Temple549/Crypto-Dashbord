@@ -10,6 +10,8 @@ import { useCoinSearch } from "../hooks/use-coin-search";
 import { useMarkets } from "../hooks/use-markets";
 import { useTrending } from "../hooks/use-trending";
 import { JSX } from "react/jsx-runtime";
+import { MarketOrb } from "../components/visuals/MarketOrb";
+
 
 export default function HomePage(): JSX.Element {
   const { coins, isLoading, error, refetch } = useMarkets();
@@ -50,14 +52,11 @@ export default function HomePage(): JSX.Element {
             </a>
           </div>
 
-          <div className="hero-section__visual" aria-hidden="true">
-            <div className="hero-orbit hero-orbit--outer" />
-            <div className="hero-orbit hero-orbit--inner" />
-            <div className="hero-core">
-              <FiBarChart2 />
-              <span>MARKETS</span>
-            </div>
-          </div>
+         <div className="hero-section__visual">
+  <MarketOrb />
+</div>
+
+
         </section>
 
         <section id="markets" className="market-section">
