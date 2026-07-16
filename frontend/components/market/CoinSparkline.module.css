@@ -1,0 +1,8 @@
+.wrapper {
+  width: 112px;
+  height: 42px;
+}
+
+.empty {
+  color: var(--color-text-subtle);
+}

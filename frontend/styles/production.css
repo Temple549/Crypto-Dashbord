@@ -1,0 +1,22 @@
+.app-error-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid rgba(234, 57, 67, 0.3);
+  border-radius: var(--radius-medium);
+  background: rgba(234, 57, 67, 0.08);
+}
+
+.app-error-state p {
+  margin: 0;
+  color: #fecaca;
+}
+
+@media (max-width: 560px) {
+  .app-error-state {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
